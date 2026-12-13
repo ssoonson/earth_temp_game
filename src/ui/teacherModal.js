@@ -8,7 +8,7 @@ export function openTeacherModal(onSaved) {
   modalRoot.innerHTML = `
     <div class="modal-card">
       <div class="modal-header">
-        <h2>⚙️ 선생님 설정</h2>
+        <h2>선생님 설정</h2>
         <button id="btn-close-teacher" class="btn btn-ghost">닫기</button>
       </div>
       <div id="teacher-body">
@@ -62,9 +62,10 @@ function renderForm(body, s, onDone) {
       </label>
       <label class="check-row"><input id="set-group" type="checkbox" ${s.groupTurnNotice ? 'checked' : ''} /> 모둠 순환 안내 표시</label>
       <label class="check-row"><input id="set-sound" type="checkbox" ${s.soundEnabled ? 'checked' : ''} /> 효과음 켜기</label>
+      <label class="check-row"><input id="set-music" type="checkbox" ${s.musicEnabled ? 'checked' : ''} /> 배경음악 켜기</label>
       <label class="check-row"><input id="set-sheets" type="checkbox" ${s.sheetsEnabled ? 'checked' : ''} /> 구글 시트 저장 켜기</label>
       <label>구글 시트 웹앱 URL
-        <input id="set-url" type="url" value="${s.sheetsUrl}" placeholder="https://script.google.com/macros/s/.../exec" />
+        <input id="set-url" type="url"  placeholder="https://script.google.com/macros/s/.../exec" />
       </label>
       <div class="game-checks">
         <span>사용할 미니게임</span>
@@ -79,10 +80,11 @@ function renderForm(body, s, onDone) {
     </div>
   `;
 
+  document.getElementById('set-url').value=s.sheetsUrl
   document.getElementById('btn-clear-records').addEventListener('click', () => {
     if (confirm('이 기기의 모든 기록과 이어하기 데이터를 삭제할까요?')) {
       storage.clearAllRecords();
-      alert('삭제되었습니다.');
+      onDone();
     }
   });
 
@@ -97,6 +99,7 @@ function renderForm(body, s, onDone) {
       minigameDuration: Number(document.getElementById('set-duration').value),
       fixedGrade: fixedVal ? Number(fixedVal) : null,
       groupTurnNotice: document.getElementById('set-group').checked,
+      musicEnabled: document.getElementById('set-music').checked,
       soundEnabled: document.getElementById('set-sound').checked,
       sheetsEnabled: document.getElementById('set-sheets').checked,
       sheetsUrl: document.getElementById('set-url').value.trim(),

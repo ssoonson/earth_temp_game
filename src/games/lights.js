@@ -1,110 +1,17 @@
-import { scaleByGrade } from '../config/balance.js';
-
-const NORMAL_ITEMS = [
-  { icon: '💡', name: '전등', msg: '안 쓰는 전등을 껐어요!' },
-  { icon: '📺', name: 'TV', msg: '안 보는 TV를 껐어요!' },
-  { icon: '💻', name: '컴퓨터', msg: '컴퓨터 대기전력을 줄였어요!' }
-];
-
-const TRAP_ITEMS = [
-  { icon: '🧊', name: '냉장고', msg: '냉장고를 끄면 음식이 상해요!' },
-  { icon: '🐠', name: '어항', msg: '어항 산소기는 끄면 안 돼요!' }
-];
-
-export function create(boardEl, ctx) {
-  const tileCount = ctx.grade <= 2 ? 6 : ctx.grade <= 4 ? 9 : 12;
-  const cols = tileCount === 6 ? 3 : tileCount === 9 ? 3 : 4;
-
-  let round = 1;
-  let paused = false;
-  let spawnTimer = null;
-
-  const tiles = Array.from({ length: tileCount }, (_, i) => ({
-    index: i,
-    state: 'off', // 'off' | 'on' | 'trap'
-    item: null
-  }));
-
-  boardEl.innerHTML = `<div class="tile-grid" style="grid-template-columns: repeat(${cols}, 1fr);"></div>`;
-  const gridEl = boardEl.querySelector('.tile-grid');
-
-  const btnEls = tiles.map((tile) => {
-    const btn = document.createElement('button');
-    btn.className = 'game-tile tile-off';
-    btn.innerHTML = `<span class="tile-icon">🌙</span><span class="tile-label">꺼짐</span>`;
-    btn.addEventListener('pointerdown', () => handleTap(tile, btn));
-    gridEl.appendChild(btn);
-    return btn;
-  });
-
-  function renderTile(tile, btn) {
-    if (tile.state === 'off') {
-      btn.className = 'game-tile tile-off';
-      btn.innerHTML = `<span class="tile-icon">🌙</span><span class="tile-label">꺼짐</span>`;
-    } else if (tile.state === 'on') {
-      btn.className = 'game-tile tile-on';
-      btn.innerHTML = `<span class="tile-icon">${tile.item.icon}</span><span class="tile-label">${tile.item.name} 켜짐</span>`;
-    } else {
-      btn.className = 'game-tile tile-trap';
-      btn.innerHTML = `<span class="tile-icon">${tile.item.icon}</span><span class="tile-label">${tile.item.name}</span>`;
-    }
-  }
-
-  function handleTap(tile, btn) {
-    if (paused || tile.state === 'off') return;
-    if (tile.state === 'on') {
-      ctx.addSuccess(tile.item.msg);
-    } else if (tile.state === 'trap') {
-      ctx.addFail(tile.item.msg);
-    }
-    tile.state = 'off';
-    tile.item = null;
-    renderTile(tile, btn);
-  }
-
-  function spawnOne() {
-    if (paused) return;
-    const offTiles = tiles.filter((t) => t.state === 'off');
-    if (offTiles.length === 0) return;
-
-    const target = offTiles[Math.floor(Math.random() * offTiles.length)];
-    const canTrap = ctx.grade >= 3 && round >= 2;
-    const trapChance = canTrap ? (ctx.grade >= 5 ? 0.3 : 0.18) : 0;
-
-    if (Math.random() < trapChance) {
-      target.state = 'trap';
-      target.item = TRAP_ITEMS[Math.floor(Math.random() * TRAP_ITEMS.length)];
-      setTimeout(() => {
-        if (target.state === 'trap') {
-          target.state = 'off';
-          target.item = null;
-          renderTile(target, btnEls[target.index]);
-        }
-      }, 2800);
-    } else {
-      target.state = 'on';
-      target.item = NORMAL_ITEMS[Math.floor(Math.random() * NORMAL_ITEMS.length)];
-    }
-    renderTile(target, btnEls[target.index]);
-  }
-
-  function schedule() {
-    clearInterval(spawnTimer);
-    const baseMs = scaleByGrade(ctx.grade, 1300, 650);
-    const roundFactor = round === 1 ? 1.15 : round === 2 ? 0.95 : 0.72;
-    spawnTimer = setInterval(spawnOne, Math.max(350, Math.round(baseMs * roundFactor)));
-  }
-
-  return {
-    onRoundChange(newRound) {
-      round = newRound;
-      schedule();
-    },
-    setPaused(isPaused) {
-      paused = isPaused;
-    },
-    destroy() {
-      clearInterval(spawnTimer);
-    }
-  };
+import {tiles} from './tiles.js'
+import {pick} from '../ui/common.js'
+const reader=`<svg viewBox="0 0 120 120" class="reader"><g stroke="#492f40" stroke-width="3" stroke-linejoin="round"><path fill="#55d6bc" d="M24 119Q22 69 60 68T96 119"/><circle cx="60" cy="45" r="34" fill="#ffc89f"/><path fill="#553441" d="M25 55Q10 7 51 7Q103 -2 96 55L78 28Q71 42 50 40L55 31Q43 45 25 45Z"/><path d="M46 49v5m25-5v5m-18 9q6 6 12 0" stroke-linecap="round" fill="none"/><path fill="#fff0bd" d="M28 80L60 90L92 80V107L60 117L28 107Z"/><path d="M60 90v26"/><g fill="#ffc89f"><circle cx="27" cy="95" r="9"/><circle cx="93" cy="95" r="9"/></g></g></svg>`
+export function lights(c){
+ const n=c.grade<=2?6:c.grade<=4?9:12
+ c.root.style.setProperty('--cols',n===12?4:3)
+ return tiles(c,n,r=>r>1&&Math.random()<.28?2:r===3?pick([1,3,4]):1,s=>{
+  const {kind:k,b,i}=s
+  b.className=k?'on':'off'
+  b.style.setProperty('--pos',(i%3*50)+'% '+Math.floor((i%9)/3)*50+'%')
+  b.ariaLabel=['꺼진 방','빈방 전등','책 읽는 사람','빈방 TV','빈방 컴퓨터'][k]
+  b.innerHTML=k===2?reader:k>2?`<span class="device">${k===3?'TV':'PC'}</span>`:''
+ },s=>{
+  if(s.kind===2){c.hit(false,'쓰는 중이에요');s.kind=2;s.time=.6}
+  else{c.hit(true,'전기 절약');s.kind=0}
+ },1.55-c.grade*.106,6-c.grade*.28)
 }

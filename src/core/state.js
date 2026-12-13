@@ -6,7 +6,11 @@ export const gameState = {
 
   // 새 게임 시작
   createNew({ playerName, grade, settings }) {
-    const shuffledGames = [...settings.enabledGames].sort(() => Math.random() - 0.5);
+    const shuffledGames = [...settings.enabledGames];
+    for(let i=shuffledGames.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [shuffledGames[i],shuffledGames[j]]=[shuffledGames[j],shuffledGames[i]];
+    }
     // 7일보다 활성 게임이 적으면 순환해서 채움
     const gamePlan = Array.from({ length: settings.totalDays }, (_, i) =>
       shuffledGames[i % shuffledGames.length]
@@ -20,6 +24,7 @@ export const gameState = {
       heat: INITIAL_HEAT,
       score: 0,
       gamePlan,
+      stage: "story", choices: [], duration: settings.minigameDuration,
       usedCardIds: [],
       results: [],   // { day, gameId, success, fail, score, heatDelta }
       startedAt: Date.now()

@@ -6,6 +6,7 @@ export const DEFAULT_SETTINGS = {
   ],
   fixedGrade: null,            // null이면 학생 선택, 1~6 숫자 입력 시 고정
   groupTurnNotice: false,      // 모둠 순환 안내("다음 친구에게 넘겨 주세요")
+  musicEnabled: true,
   soundEnabled: true,          // 효과음 켜기/끄기
   sheetsEnabled: false,        // 구글 시트 전송 켜기/끄기
   sheetsUrl: '',               // Apps Script 웹앱 배포 URL
