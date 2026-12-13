@@ -1,0 +1,140 @@
+.game-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: 100%;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  touch-action: none; /* 태블릿 드래그·연타 시 스크롤 및 새로고침 방지 */
+}
+
+.game-board {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rest-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 44, 37, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.rest-card {
+  background: var(--surface);
+  padding: 28px 36px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+.rest-hint { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin: 12px 0; }
+
+/* 불 끄기 & 수도꼭지 & 나무 심기 공통 그리드 */
+.tile-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 14px;
+  align-content: center;
+}
+
+.game-tile {
+  min-height: 110px;
+  border: 3px solid #d5e2dd;
+  border-radius: 18px;
+  background: #f4f8f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+.game-tile:active { transform: scale(0.95); }
+.tile-icon { font-size: 2.6rem; }
+.tile-label { font-size: 1rem; font-weight: 700; }
+
+.tile-on { background: #fff5c4; border-color: #f0b429; }
+.tile-water { background: #dff4ff; border-color: #2c9cdb; }
+.tile-trap { background: #fdeaea; border-color: #d94848; }
+
+/* 장바구니 고르기 */
+.basket-wrap { width: 100%; text-align: center; }
+.basket-prompt { font-size: 1.4rem; margin-bottom: 24px; }
+.basket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.basket-card {
+  min-height: 170px;
+  border: 3px solid #d5e2dd;
+  border-radius: 20px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.basket-card:active { transform: scale(0.96); }
+.basket-icon { font-size: 3.5rem; }
+.basket-label { font-size: 1.15rem; font-weight: 700; }
+.basket-card.card-good { border-color: var(--good); background: #e3f7ee; }
+.basket-card.card-bad { border-color: var(--bad); background: #fdeaea; }
+
+/* 분리배출 달인 */
+.recycle-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.recycle-sky { position: relative; flex: 1; background: #f3faf7; border-radius: 16px; overflow: hidden; }
+.falling-item {
+  position: absolute; top: 0; display: flex; flex-direction: column; align-items: center;
+  padding: 8px 14px; border-radius: 14px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: border 0.1s; border: 3px solid transparent;
+}
+.falling-item.active-target { border-color: var(--primary); background: #e8f8f0; z-index: 5; }
+.fi-icon { font-size: 2.2rem; }
+.fi-name { font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+.recycle-bins { display: grid; gap: 10px; }
+.recycle-bin {
+  min-height: 84px; border: 3px solid #cbd8d3; border-radius: 16px; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+}
+.recycle-bin:active { transform: scale(0.95); background: var(--secondary); }
+.bin-icon { font-size: 1.8rem; }
+.bin-label { font-size: 0.95rem; font-weight: 700; }
+
+/* 잔반 제로 식판 */
+.tray-wrap { width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.tray-dish { text-align: center; }
+.tray-icon { font-size: 4rem; display: block; }
+.tray-name { font-size: 1.5rem; }
+.tray-sub { color: var(--muted); margin: 6px 0 0; }
+.gauge-track { position: relative; width: 100%; height: 48px; background: #e6ecea; border-radius: 999px; overflow: hidden; }
+.gauge-zone { position: absolute; top: 0; bottom: 0; background: #4cc38a; }
+.gauge-cursor { position: absolute; top: 0; bottom: 0; width: 10px; background: #1c2b26; border-radius: 999px; transform: translateX(-50%); }
+.tray-btn { width: 100%; max-width: 320px; }
+
+/* 초록 등굣길 */
+.road-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.road-track { position: relative; flex: 1; display: grid; background: #eef3f1; border-radius: 16px; overflow: hidden; }
+.road-lane { border-right: 2px dashed #cbd8d3; cursor: pointer; }
+.road-lane:last-of-type { border-right: none; }
+.road-player {
+  position: absolute; bottom: 10%; font-size: 3rem; transform: translateX(-50%);
+  transition: left 0.1s ease-out; pointer-events: none; z-index: 5;
+}
+.road-obj { position: absolute; top: 0; font-size: 2.4rem; pointer-events: none; }
+.road-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* 나무 심기 */
+.plot-empty { background: #f3ece4; border-color: #c8b29b; }
+.plot-sprout { background: #e8f7ea; border-color: #7bc47f; }
+.plot-thirsty { background: #fff4d6; border-color: #e08b1b; }
+.plot-tree { background: #d4f3df; border-color: var(--primary); }

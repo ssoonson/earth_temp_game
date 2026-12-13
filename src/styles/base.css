@@ -1,0 +1,55 @@
+:root {
+  --bg: #eef7f4;
+  --surface: #ffffff;
+  --primary: #1b8a5a;
+  --primary-dark: #136843;
+  --secondary: #e0f2eb;
+  --text: #1c2b26;
+  --muted: #5a7068;
+  --good: #1b8a5a;
+  --bad: #d94848;
+  --warn: #e08b1b;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(18, 56, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hidden { display: none !important; }
+
+.btn {
+  min-height: 52px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-lg { min-height: 60px; font-size: 1.2rem; padding: 14px 32px; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--secondary); color: var(--primary-dark); }
+.btn-ghost { background: transparent; color: var(--muted); }
+.btn-danger { background: var(--bad); color: #fff; }
+
+.text-good { color: var(--good); }
+.text-bad { color: var(--bad); }
