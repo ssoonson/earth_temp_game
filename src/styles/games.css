@@ -87,3 +87,5 @@
 
 .tree{background-image:url('../art/more0.webp')}.road{background-image:url('../art/more1.webp')}.level3 .isle{background-image:url('../art/more3.webp')}
 @media(max-width:520px){.cargo{max-width:27vw;font-size:.77em}.bag svg{width:22%}.reader{height:90%}.status{font-size:.78em}.status button{width:36px}.btn-row{gap:.5em}.dialog .btn,.btn-row .btn{padding:.62em .85em}.hero .primary{font-size:1.1rem}}
+
+.lights .board,.faucet .board,.land{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-items:stretch}
