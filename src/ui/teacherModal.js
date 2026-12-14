@@ -51,6 +51,7 @@ function renderForm(body, s, onDone) {
       </label>
       <label>미니게임 시간
         <select id="set-duration">
+          <option value="0" ${!s.minigameDuration ? 'selected' : ''}>게임별 권장 시간 (90~180초)</option>
           ${[60, 90, 120, 180].map((sec) => `<option value="${sec}" ${s.minigameDuration === sec ? 'selected' : ''}>${sec}초</option>`).join('')}
         </select>
       </label>

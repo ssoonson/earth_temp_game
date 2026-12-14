@@ -55,7 +55,7 @@ function home(){
 function setup(){
  const last=storage.getLastUser()
  let grade=settings.fixedGrade||last.grade||3
- render('ice left',`<div class="panel setup"><span class="tag">${settings.totalDays}일 모험 · 미션당 ${settings.minigameDuration}초</span>
+ render('ice left',`<div class="panel setup"><span class="tag">${settings.totalDays}일 모험 · ${settings.minigameDuration ? "미션당 "+settings.minigameDuration+"초" : "게임별 권장 시간"}</span>
  <h2>누구와 함께할까?</h2><label for="player">번호 또는 모둠 이름</label>
  <input id="player" placeholder="예) 12번 또는 바다 모둠" maxlength="16">
  ${settings.fixedGrade?`<p>선생님이 ${grade}학년으로 설정했어요.</p>`:`<label>학년</label><div class="grades">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}" aria-pressed="${n===grade}">${n}학년</button>`).join('')}</div>`}
@@ -98,7 +98,7 @@ function map(){
 }
 function brief(){
  render('intro '+game.id,status()+`<div class="dialog"><b>보리 · ${game.place}</b><p id="line"></p>
- <strong>${game.guide}</strong><div class="btn-row">${speakBtn()}${action('play','시작 · '+d.duration+'초','play')}</div></div>`,'map')
+ <strong>${game.guide}</strong><div class="preview">${game.stages.map((s,i)=>`<span>${i+1} · ${s.name}</span>`).join('')}</div><div class="btn-row">${speakBtn()}${action('play','시작 · '+(d.duration||game.seconds)+'초','play')}</div></div>`,'map')
  typeLine(game.story);tap('#speak',()=>audio.speak(game.story+game.guide))
  tap('#home',()=>go('map'));tap('#play',()=>{
   clearInterval(timer);audio.stopSpeak()
@@ -113,6 +113,7 @@ function result(){
  render('intro '+game.id,`<div class="panel center"><span class="tag">${game.title} 완료</span>${stars(r.stars??0)}
  <h2>${r.stars===3?'멋진 활약이야!':r.stars?'좋은 도전이었어!':'다음에는 목표를 채워 보자!'}</h2>
  <p>성공 ${r.success}회 ${r.target?'/ 목표 '+r.target+'회':''} · 실수 ${r.fail}회</p>
+ <div class="stage-report">${(r.rounds||[]).map((s,i)=>`<div><b>${i+1} · ${game.stages[i].name}</b><span>${esc(s.label)} · ${s.cleared?'달성':'도전'}</span></div>`).join('')}</div>
  <p>최고 ${r.best||0}콤보 · +${r.gainedScore}점</p>
  <h3>지구 열기 ${sign(r.heatDelta)} → ${d.heat}</h3>
  ${action('choose','오늘의 선택 카드')}</div>`,'win')

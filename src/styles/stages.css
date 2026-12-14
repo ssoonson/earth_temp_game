@@ -1,0 +1,119 @@
+/* Stage transitions and live objectives */
+.preview,.stage-report div,.resource,.budgets,.tools,.ladles,.signal,.fork,.order,.orders,.bottle-station,.plan-header{
+ display:flex;align-items:center;justify-content:center;gap:.7rem
+}
+.preview{justify-content:flex-start;flex-wrap:wrap;gap:.42rem;font-size:.86rem}
+.preview span,.stage-report div{background:#e4f3f7;padding:.38em .7em;border-radius:.65em}
+.stage-report{width:100%;font-size:.88em}
+.stage-report div{justify-content:space-between;gap:6px;margin-bottom:.3em;text-align:left}
+.stage-report div span{color:#076c67;text-align:right}
+.playing[data-stage="2"]{background-position:45% 35%;background-size:auto 115%}
+.playing[data-stage="2"] .hud{background:#10565c}
+.playing[data-stage="3"]{background-position:65% 55%}
+.playing[data-stage="3"] .hud{background:#502454}
+.playing[data-stage="3"]:before{background:linear-gradient(120deg,#38154963,#150f2e80)}
+.playing[data-stage="3"] .progress div{background:#ffae41}
+.playing .instructions{min-height:42px;margin:.75vh auto;padding:.25em 1.1em}
+.playing .instructions button{color:white;background:#047969;padding:.4em .95em;border-radius:2em;min-height:37px}
+#power{background:#692785}#power:disabled{background:#737485}
+.playing.cleared .instructions{background:#bcffdc;box-shadow:0 0 25px #70ffe0}
+.scene-change{text-align:center;align-items:center;border:5px solid #37bdbe}
+.scene-change.alert{border-color:#ff9565}.scene-change strong{font-size:1.6em;color:#008177}
+.scene-change.alert b{color:#9b3611}
+.board .resource,.order,.bottle-station,.plan-header,.ladles,.signal,.tools,.orders,.groups .group{
+ background:#fffdf6;border-radius:1.1rem;box-shadow:var(--shadow);padding:.6em 1em
+}
+.resource{width:min(95%,720px);margin:auto;flex-wrap:wrap;font-size:.98em}
+.resource meter{flex:1;min-width:60px;height:1.8em}
+.resource meter::-webkit-meter-optimum-value{background:#ea7548}
+.resource meter.safe::-webkit-meter-optimum-value{background:#19aa88}
+.lights .board.power-grid{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1.3vh;background:transparent;box-shadow:none;border:none}
+.lights .board .devices{width:100%;display:grid;flex:1;min-height:0;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;border:6px solid #183052;background:#183052;border-radius:12px}
+.lights .board .devices button{flex-direction:column;gap:.2em;min-width:0}
+.devices b,.resident,.devices small,.restore .land small{color:#fff;position:relative;background:#102e52ed;padding:.24em .75em;border-radius:1em}
+.devices small{color:#ffeb94}
+.resident,.restore .land small{position:absolute;bottom:2%;font-size:.81em}
+.faucet .board.reservoir{grid-template-rows:auto repeat(2,minmax(0,1fr));max-height:none}
+.reservoir .resource{grid-column:1/-1}
+.faucet .board #refill{position:absolute;inset:40% 15%;background:#ffcf62;z-index:1}
+.board.planner{display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(96%,980px);gap:1.5vh;justify-items:center;grid-template-columns:100%}
+.plan-header{width:100%;justify-content:space-between;flex-wrap:wrap}
+.budgets div{padding:.32em .76em;border-radius:1.5em;background:#def5e5;color:#056256}
+.budgets .over{color:#9c2910;background:#ffe2d0}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw;width:100%;height:100%;min-height:0}
+.groups .group{display:grid;padding:.65em;grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1.1vh;min-height:0;overflow:hidden}
+.group>b{text-align:center;color:#154875}
+.group button{border:2px solid #d1e2ed;background:#fff;border-radius:.9em;justify-content:flex-start;padding:.28em .55em;text-align:left;min-height:0}
+.group small{display:block;font-size:.82em}
+.group .item{height:90%;width:min(28%,8vh);flex:none}
+.group [aria-pressed=true],.tools [aria-pressed=true]{background:#d1f8eb;border-color:#008479;box-shadow:0 2px 0 #008479}
+.group [aria-pressed=true] span{color:#016b61}
+#submit-plan:disabled{background:#e4ebef;box-shadow:0 3px #9ab1b8;color:#587488}
+.bottle-station,.order{width:min(92%,760px);height:58%;gap:4vw}
+.bottle-station>div:last-child{width:52%}
+.bottle-station h2{margin:.4em auto;font-size:1.4em}
+.bottle{width:32%;height:100%;position:relative;cursor:grab;touch-action:none}
+.bottle .item{transition:transform .3s}
+.bottle b,.bottle i{position:absolute;left:50%;translate:-50%;width:43%;text-align:center}
+.bottle i{top:52%;height:35%;background:#e890246e;border-radius:.6em}
+.bottle b{background:#0854a2;color:white;top:45%;font-size:.86em;padding:.28em 0;border-radius:.5em}
+.bottle.step4 .item,.bottle.step5 .item{transform:scaleY(.45)}
+.steps{display:flex;gap:4px}.steps i{width:19%;height:10px;background:#dde8ee;border-radius:1em}.steps .filled{background:#00987d}
+.tools button,.ladles button,.fork button{min-height:46px;background:#e6f2ff;border-radius:.76em;border:2px solid #bfd8e7;padding:.48em .85em}
+.tools button:disabled{opacity:.44}
+.order>div:first-child{height:90%;width:36%}
+.order h2{margin-top:.35em}
+.ladles{gap:.9em;padding:.4em}
+.ladles button{font-size:1.25em;padding:.3em .7em}
+.ladles strong{min-width:3em;text-align:center;font-size:1.25em}
+.orders{height:36%;width:min(94%,630px);gap:2em}
+.orders>div{width:29%;height:100%;display:flex;flex-direction:column;text-align:center}
+.orders .item{flex:1;min-height:0}
+.signal{background:#172941;color:white;font-size:1.35em}
+.signal i{width:2em;height:2em;background:#fc5950;border:4px solid #ffd4af;box-shadow:0 0 18px #ff6747;border-radius:50%}
+.signal.go i{background:#3bd590;border-color:#9dffd6;box-shadow:0 0 18px #23b687}
+.fork{width:min(95%,670px);gap:2vw;height:44%}
+.fork button{width:48%;height:100%;background:linear-gradient(#264763,#142844);color:white;flex-direction:column;font-size:1.2em;border:4px solid white;box-shadow:var(--shadow)}
+.fork svg{width:2em;height:2em}.fork b{background:#fff2cd;color:#70461a;padding:.15em .6em;border-radius:.6em;font-size:.86em}
+.tree .tools{padding:.32em .58em}
+.restore .tools svg{width:2em;height:2em}
+.restore .land{background:#4c403b}
+.restore .land button{background:radial-gradient(#8f7760,#ad957d)}
+.restore .land button:has(svg:not(.drop)):not(:has(.drop)){background:#a4cf68}
+.birds{position:absolute;inset:33% 35%;pointer-events:none;animation:rise .55s}
+.birds svg{width:100%;height:100%;filter:drop-shadow(0 2px white)}
+@media(max-width:850px){
+ .plan-header,.resource,.group,.tools,.orders{font-size:.9rem}
+ .plan-header{justify-content:center;gap:.25em}
+ .group button{padding:.22em .3em;gap:.2em}
+ .groups .group{padding:.4em}
+ .playing .instructions{gap:.55em;font-size:.9rem}
+}
+@media(max-width:600px){
+ .playing .instructions{border-radius:1em;padding:.3em .46em;gap:.42em;flex-wrap:wrap;font-size:.8rem}
+ .board .resource,.tools,.ladles,.orders{padding:.42em;gap:.36em;font-size:.8rem}
+ .tools button,.ladles button{padding:.3em .52em}
+ .devices b,.devices small,.resident{font-size:.74rem;padding:.28em}
+ .group button{flex-direction:column;justify-content:center;text-align:center;font-size:.85rem}
+ .group small{font-size:.78rem}
+ .group .item{width:76%;height:42%}
+ .group span{overflow-wrap:anywhere}
+ .plan-header{font-size:.78rem;padding:.5em .2em}
+ .budgets{gap:.25em}.budgets div{padding:.38em}
+ .bottle-station{height:52%}.bottle-station h2{font-size:1.1rem}
+ .bottle b{width:82%}.order h2{font-size:1.16em}
+ .tree .tools{font-size:.76rem}.restore .tools button{flex-direction:column;gap:.16em}
+ .board.orchard,.tree .land{height:70%}
+ .fork button{font-size:1em}
+}
+@media(max-height:510px){
+ .playing .instructions{margin:3px auto;padding:.15em .65em;min-height:30px;font-size:.8rem}
+ .playing .instructions button{min-height:30px;padding:.2em .55em}
+ .board .resource,.plan-header,.tools,.ladles{font-size:.8rem;padding:.15em .6em}
+ .tools button,.ladles button,.board .btn{min-height:33px;padding:.2em .7em}
+ .orders{font-size:.8em}.groups .group{font-size:.75rem;padding:.25em}.group button{padding:0 .3em}
+ .devices b,.devices small{font-size:.75em;padding:.1em .5em}
+ .fork button{gap:.1em;font-size:.9em}
+ .signal{font-size:.92em;padding:.3em .55em}
+ .tree .land{height:72%}
+}

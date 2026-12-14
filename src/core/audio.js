@@ -36,7 +36,7 @@ export const audio={
  get muted(){return muted},
  fx(type){
   if(!storage.getSettings().soundEnabled)return
-  const ns=type==='win'?[7,12,16,19]:type==='bad'?[3,-2]:type==='tap'?[12]:[14,19]
+  const ns=type==='alarm'?[12,7,12,7]:type==='win'?[7,12,16,19]:type==='bad'?[3,-2]:type==='tap'?[12]:[14,19]
   ns.forEach((n,i)=>note(n,.23,.072,'triangle',i*.085))
  },
  speak(s){

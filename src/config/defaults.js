@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS = {
   totalDays: 7,                // 기본 7일 (3, 5, 7 선택 가능)
-  minigameDuration: 120,       // 기본 120초(2분) (60, 90, 120, 180 선택 가능)
+  minigameDuration: 0, // 0은 장소별 권장 시간
   enabledGames: [
     'lights', 'recycle', 'faucet', 'tray', 'road', 'basket', 'tree'
   ],

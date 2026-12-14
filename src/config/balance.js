@@ -11,6 +11,13 @@ export function evaluate(ok,miss,target,days){
     heatDelta:scale(Math.round(3-6*rate),days)}
 }
 export function phases(seconds){
-  const t=[0,35,40,80,85,120].map(v=>Math.round(v*seconds/120))
+  const t=[0,25,30,65,70,120].map(v=>Math.round(v*seconds/120))
   return t.slice(1).map((end,i)=>({start:t[i],end,rest:i%2===1,round:1+Math.floor(i/2)}))
+}
+
+export function stageScore(results,days){
+ const stages=results.map(s=>Math.min(1,s.progress)*s.ok/Math.max(1,s.ok+s.miss))
+ const rate=.25*stages[0]+.30*stages[1]+.45*stages[2]
+ return {stars:rate>=.85&&results[2].cleared?3:rate>=.6?2:rate>=.25?1:0,
+  heatDelta:scale(Math.round(3-6*rate),days)}
 }
