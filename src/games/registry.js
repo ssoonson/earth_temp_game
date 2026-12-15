@@ -1,78 +1,42 @@
-export const GAME_LIST = [
-  {
-    id: 'lights',
-    title: '불 끄기 대작전',
-    icon: '💡',
-    timePlace: '저녁 · 우리 집',
-    descLow: '켜진 전등과 TV를 눌러서 꺼 주세요!',
-    descHigh: '안 쓰는 전등·TV·컴퓨터는 끄고, 냉장고·어항은 끄지 마세요!'
-  },
-  {
-    id: 'faucet',
-    title: '수도꼭지 잠그기',
-    icon: '🚰',
-    timePlace: '아침 · 화장실',
-    descLow: '물이 나오는 수도꼭지를 눌러 잠가 주세요!',
-    descHigh: '새는 물을 잠그세요! 컵에 물 받는 꼭지는 건드리지 말고, 샤워기는 두 번 누르세요.'
-  },
-  {
-    id: 'basket',
-    title: '장바구니 고르기',
-    icon: '🛒',
-    timePlace: '하교 · 마트',
-    descLow: '지구를 지키는 착한 물건을 골라 주세요!',
-    descHigh: '에너지효율, 지역 농산물, 다회용품 등 가장 친환경적인 물건을 고르세요!'
-  },
-  {
-    id: 'recycle',
-    title: '분리배출 달인',
-    icon: '♻️',
-    timePlace: '학교 · 급식 뒤',
-    descLow: '쓰레기를 알맞은 분리배출 통에 넣어 주세요!',
-    descHigh: '쓰레기를 알맞은 통에 분류하세요. 기름 묻은 상자·영수증은 일반쓰레기예요!'
-  },
-  {
-    id: 'tray',
-    title: '잔반 제로 식판',
-    icon: '🍱',
-    timePlace: '학교 · 점심',
-    descLow: '초록색 칸에 왔을 때 버튼을 눌러 반찬을 담아요!',
-    descHigh: '반찬마다 다른 목표 구간에 딱 맞춰 잔반 없이 담아 주세요!'
-  },
-  {
-    id: 'road',
-    title: '초록 등굣길',
-    icon: '🚲',
-    timePlace: '아침 · 등굣길',
-    descLow: '좌우로 움직여 나뭇잎과 쓰레기를 주워요!',
-    descHigh: '자전거로 나뭇잎·쓰레기는 줍고 자동차 매연과 장애물을 피하세요!'
-  },
-  {
-    id: 'tree',
-    title: '나무 심기',
-    icon: '🌱',
-    timePlace: '저녁 · 동네 공원',
-    descLow: '빈 땅에 씨앗을 심고 목마른 새싹에 물을 줘요!',
-    descHigh: '땅이 마르기 전에 씨앗을 심고 새싹에 물을 주어 숲을 만드세요!'
-  }
-];
-
-export function getGameMeta(id) {
-  return GAME_LIST.find((g) => g.id === id) || GAME_LIST[0];
-}
-
-// Vite 동적 import (접속 시 해당 게임만 지연 로딩)
-const LOADERS = {
-  lights: () => import('./lights.js'),
-  faucet: () => import('./faucet.js'),
-  basket: () => import('./basket.js'),
-  recycle: () => import('./recycle.js'),
-  tray: () => import('./tray.js'),
-  road: () => import('./road.js'),
-  tree: () => import('./tree.js')
-};
-
-export async function loadGame(id) {
-  const loader = LOADERS[id] || LOADERS.lights;
-  return loader();
-}
+import {lights} from './lights.js'
+import {faucet} from './faucet.js'
+import {basket} from './basket.js'
+import {recycle} from './recycle.js'
+import {tray} from './tray.js'
+import {road} from './road.js'
+import {tree} from './tree.js'
+// Each stage has a title, Bori’s event line and a short instruction kept on screen.
+export const GAME_LIST=[
+ ['lights','불 끄기 대작전','우리 집',48,34,lights,90,[.43,.34],[
+ ['빈방 찾기','빈방에 불이 켜져 있어. 같이 찾아볼까?','불이 켜진 빈방을 눌러 줘.'],
+ ['이사 온 가족','가족이 방을 옮겨 다녀! 사람이 나간 뒤에 불을 꺼 줘.','사람이 있는 방은 기다렸다가 빈방만 꺼 줘.'],
+ ['정전 위기','전력이 부족해! 꼭 필요한 기기를 지키면서 사용량을 낮춰 줘.','빈방의 기기를 끄고 냉방 온도를 올려 줘.']]],
+ ['faucet','수도꼭지 잠그기','세면장',14,64,faucet,90,[.39,.29],[
+ ['새는 물 찾기','세면장에서 물소리가 들려. 어디서 새는 걸까?','물이 흐르는 수도꼭지를 눌러 잠가 줘.'],
+ ['급수 시간','친구들이 물을 받고 있어. 컵이 있는 곳은 기다려 줘!','물컵은 그대로, 두 줄기 물은 두 번 눌러 줘.'],
+ ['물탱크 비상','물탱크가 비어 가! 큰 물줄기부터 잠가 줘.','남은 물을 지키며 누수를 막아 줘.']]],
+ ['basket','장바구니 고르기','마트',32,51,basket,180,[.15,.13],[
+ ['다시 쓰는 물건','쓰레기를 줄이는 장보기를 해 볼까?','물건을 눌러 담거나 장바구니로 끌어 줘.'],
+ ['가격표의 비밀','같은 물건도 가격과 포장이 달라. 두 가지를 비교해 봐.','예산 안에서 포장이 가장 적은 것을 골라 줘.'],
+ ['마을 장보기','세 품목을 3만 원 안에 사야 해. 포장도 줄일 수 있을까?','품목마다 하나씩 골라 두 한도를 모두 지켜 줘.']]],
+ ['recycle','분리배출 달인','자원순환센터',85,32,recycle,120,[.29,.24],[
+ ['재질별 분류','마을에서 모은 물건들이 도착했어!','통을 누르거나 물건을 알맞은 통으로 끌어 줘.'],
+ ['오염 검사','같은 종이라도 상태가 달라. 기름 자국을 확인해 줘.','기름이 스며든 상자와 감열 영수증은 일반 쓰레기야.'],
+ ['페트병 작업실','내용물이 남은 페트병이야. 직접 손질해서 배출해 줘!','안내대로 손질하고 마지막에 알맞은 통을 골라 줘.']]],
+ ['tray','잔반 제로 식판','학교 급식실',15,22,tray,120,[.24,.23],[
+ ['알맞은 한 숟갈','오늘 급식 맛있겠다! 먹을 만큼만 담아 보자.','바늘이 초록색에 올 때 담기 버튼을 눌러 줘.'],
+ ['친구별 맞춤 배식','친구마다 먹고 싶은 양이 달라. 주문을 들어 봐!','친구가 부탁한 양만큼 국자를 채우고 건네줘.'],
+ ['급식실 운영','급식실 전체를 맡아 줘! 부족하지 않게 준비하고 잔반을 줄이자.','모둠별 주문을 더하고 필요한 양만큼 조리해 줘.']]],
+ ['road','초록 등굣길','강변 길',74,68,road,120,[.21,.19],[
+ ['강변 자전거','학교까지 자전거로 가 볼까?','길이나 화살표를 눌러 잎을 모으고 고깔은 피해 줘.'],
+ ['신호와 갈림길','갈림길이야! 빨간불엔 멈추고 초록불엔 열린 길로 가자.','빨강이면 멈춤, 초록이면 막히지 않은 길을 선택해.'],
+ ['등교 경로 설계','종이 울리기 전에 도착해야 해! 탄소도 아끼며 길을 짜 보자.','세 구간의 이동 시간을 더하고 탄소 한도도 지켜 줘.']]],
+ ['tree','나무 심기','중앙공원',53,63,tree,120,[.24,.22],[
+ ['새싹 키우기','공터가 너무 뜨거워. 나무 그늘을 만들어 줘!','빈 땅을 누르고 물방울이 뜨면 다시 눌러 줘.'],
+ ['숲의 응급실','가뭄과 벌레가 찾아왔어! 도구를 골라 나무를 돌봐 줘.','물방울에는 물뿌리개, 벌레에는 솔을 쓰면 돼.'],
+ ['산불 뒤 숲 복원','산불이 지나간 자리에 두 종류의 나무를 심어 줘.','두 종류를 심고 물을 줘. 부족하면 빗물을 받아 줘.']]]
+].map(([id,title,place,x,y,create,seconds,rates,lines])=>{
+ const stages=lines.map(([name,story,guide])=>({name,story,guide}))
+ return {id,title,place,x,y,create,seconds,rates,stages,...stages[0]}
+})
+export const meta=id=>GAME_LIST.find(g=>g.id===id)||GAME_LIST[0]
