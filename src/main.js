@@ -9,7 +9,7 @@ import {meta} from './games/registry.js'
 import {openTeacherModal} from './ui/teacherModal.js'
 import {openRecordsModal} from './ui/endingScreen.js'
 import {$,tap,esc,action,icon,pick,shuffle,stars,sign} from './ui/common.js'
-import cards from './data/cards.json'
+import {cards} from './data/cards.js'
 
 const app=$('#app')
 let timer,d,game,settings

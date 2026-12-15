@@ -4,6 +4,7 @@
 
 ## 실행
 
+- GitHub Pages에서는 Settings → Pages → Deploy from a branch에서 `main`과 `/(root)`를 선택합니다. 별도 빌드 없이 저장소의 첫 화면과 `src` 폴더를 함께 사용합니다.
 - Node.js 20 이상에서 `node scripts/offline.mjs`를 실행하면 모든 이미지와 코드를 담은 `dist/index.html`이 만들어집니다. 생성한 파일만 복사해 Chrome이나 Edge에서 열 수 있습니다. 외부 글꼴이나 음악 서버가 필요하지 않습니다.
 - 개발할 때는 `npm install`, `npm run dev` 순서로 실행합니다. Vite 배포는 `npm run build`로 빌드한 dist 폴더를 사용합니다.
 - `node --test`로 점수와 타이머 규칙을 검사합니다.

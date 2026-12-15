@@ -1,4 +1,4 @@
-[
+export const cards = [
   {
     "id": "c01",
     "time": "아침",
