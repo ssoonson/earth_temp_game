@@ -57,6 +57,7 @@ function setup(){
  let grade=settings.fixedGrade||last.grade||3
  render('ice left',`<div class="panel setup"><span class="tag">${settings.totalDays}일 모험 · ${settings.minigameDuration ? "미션당 "+settings.minigameDuration+"초" : "게임별 권장 시간"}</span>
  <h2>누구와 함께할까?</h2><label for="player">번호 또는 모둠 이름</label>
+ ${settings.sheetsEnabled && settings.sheetsUrl ? '<small>학급 시트에 저장되고 순위에 표시돼요. 실명은 쓰지 마세요.</small>' : ''}
  <input id="player" placeholder="예) 12번 또는 바다 모둠" maxlength="16">
  ${settings.fixedGrade?`<p>선생님이 ${grade}학년으로 설정했어요.</p>`:`<label>학년</label><div class="grades">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}" aria-pressed="${n===grade}">${n}학년</button>`).join('')}</div>`}
  ${storage.getSession()?'<small>출발하면 이전 이어하기가 새 모험으로 바뀌어요.</small>':''}
@@ -153,17 +154,25 @@ function climate(){
 function end(){
  const t=tier(d.heat),title=endings[t]
  const record={timestamp:new Date().toISOString(),name:d.playerName,grade:d.grade,totalDays:d.totalDays,score:d.score,heat:d.heat,ending:title,summary:d.results.map(r=>r.title+':'+r.success+'/'+(r.success+r.fail)).join(', ')}
- storage.addHistory(record);gameState.finish();sheets.sendRecord(record)
+ storage.addHistory(record);gameState.finish()
  const sum=d.results.reduce((n,r)=>n+(r.stars||0),0)
  const badges=[sum>=d.totalDays*2?'별 수집가':'마을 탐험가',d.results.some(r=>r.best>=10)&&'콤보 달인',t<2&&'얼음섬 수호자'].filter(Boolean)
  const promise=d.choices.find(a=>a.key!=='good')||d.choices[0]
  render('climate level'+t,`<div class="isle"><span>${title}</span></div><div class="panel center report">
  <span class="tag">${esc(d.playerName)} · ${d.grade}학년</span><h2>나의 환경 실천 기록</h2>
  <strong>열기 50 → ${d.heat}　·　${d.score}점　·　별 ${sum}개</strong>
+ <small id="sync-status" role="status"></small>
  <p class="badges">${badges.map(b=>`<b>${icon('cup')}${b}</b>`).join('')}</p>
  <p>내일부터 해 볼 일<br><strong>${promise?.better||'사용하지 않는 전등 끄기'}</strong></p>
  <details><summary>하루별 기록 보기</summary>${d.results.map((r,i)=>`<div class="row">${esc(r.title)} ${stars(r.stars??0)}<small>성공 ${r.success} · 실수 ${r.fail} · ${esc(d.choices[i]?.text||'')}</small></div>`).join('')}</details>
  <div class="btn-row">${action('records','기록','cup','light')}${action('again','처음으로')}</div></div>`,t<2?'win':'ice')
+ const status=$('#sync-status')
+ if(settings.sheetsEnabled && settings.sheetsUrl){
+  status.textContent='학급 시트에 저장 중…'
+  sheets.sendRecord(record).then(ok=>{
+   status.textContent=ok?'학급 시트에 저장했어요.':'시트 저장을 확인하지 못했어요. 이 기기에 기록을 보관했어요.'
+  })
+ }
  tap('#again',home);tap('#records',openRecordsModal)
 }
 document.addEventListener('click',()=>audio.unlock(),true)

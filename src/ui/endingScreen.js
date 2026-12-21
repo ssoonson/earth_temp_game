@@ -24,7 +24,12 @@ export async function openRecordsModal() {
 
   const renderRows = (rows) => {
     const body = document.getElementById('records-body');
-    if (!body) return; if (!rows.length) {
+    if (!body) return;
+    if (!rows) {
+      body.textContent = '우리 반 순위를 불러오지 못했어요. 인터넷과 시트 연결 설정을 확인해 주세요.';
+      return;
+    }
+    if (!rows.length) {
       body.innerHTML = '<p class="empty-note">아직 저장된 기록이 없어요.</p>';
       return;
     }
@@ -43,8 +48,9 @@ export async function openRecordsModal() {
   document.getElementById('tab-local')?.addEventListener('click', () => renderRows(localHistory));
   document.getElementById('tab-class')?.addEventListener('click', async () => {
     document.getElementById('records-body').innerHTML = '<p class="empty-note">우리 반 순위를 불러오는 중...</p>';
+    const loading = document.getElementById('records-body').firstElementChild;
     const rows = await sheets.fetchLeaderboard();
-    renderRows(rows);
+    if (loading.isConnected) renderRows(rows);
   });
   document.getElementById('btn-close-modal').addEventListener('click', () => {
     modalRoot.classList.add('hidden');

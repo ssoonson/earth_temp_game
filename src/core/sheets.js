@@ -37,11 +37,11 @@ export const sheets = {
 
     try {
       const res = await fetch(`${sheetsUrl}?action=top20`);
-      if (!res.ok) return [];
+      if (!res.ok) return null;
       const data = await res.json();
-      return Array.isArray(data.rows) ? data.rows : [];
+      return Array.isArray(data.rows) ? data.rows : null;
     } catch {
-      return [];
+      return null;
     }
   },
 
@@ -53,7 +53,7 @@ export const sheets = {
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      return res.ok;
+      return res.ok && (await res.json()).success === true;
     } catch {
       return false;
     }
