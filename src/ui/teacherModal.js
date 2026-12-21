@@ -102,6 +102,7 @@ function renderForm(body, s, onDone) {
       groupTurnNotice: document.getElementById('set-group').checked,
       musicEnabled: document.getElementById('set-music').checked,
       soundEnabled: document.getElementById('set-sound').checked,
+      sheetsConfigured: true,
       sheetsEnabled: document.getElementById('set-sheets').checked,
       sheetsUrl: document.getElementById('set-url').value.trim(),
       enabledGames

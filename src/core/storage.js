@@ -27,7 +27,15 @@ function writeJSON(key, value) {
 
 export const storage = {
   // 선생님 설정
-  getSettings: () => ({ ...DEFAULT_SETTINGS, ...readJSON(KEYS.SETTINGS, {}) }),
+  getSettings() {
+    const saved = readJSON(KEYS.SETTINGS, {}) || {};
+    // 이전 버전의 빈 주소는 미설정 상태. 직접 지정한 주소와 이후의 끄기 선택은 유지한다.
+    if (!saved.sheetsUrl && !saved.sheetsConfigured) {
+      delete saved.sheetsUrl;
+      delete saved.sheetsEnabled;
+    }
+    return { ...DEFAULT_SETTINGS, ...saved };
+  },
   saveSettings: (settings) => writeJSON(KEYS.SETTINGS, settings),
 
   // 마지막 입력 이름·학년
