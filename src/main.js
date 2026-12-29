@@ -56,7 +56,8 @@ function setup(){
  const last=storage.getLastUser()
  let grade=settings.fixedGrade||last.grade||3
  render('ice left',`<div class="panel setup"><span class="tag">${settings.totalDays}일 모험 · ${settings.minigameDuration ? "미션당 "+settings.minigameDuration+"초" : "게임별 권장 시간"}</span>
- <h2>누구와 함께할까?</h2><label for="player">번호 또는 모둠 이름</label>
+ <h2>누구와 함께할까?</h2><small>권장 활동 시간 · 1~2학년 약 20~25분, 3~6학년 약 10~15분</small>
+ ${new URLSearchParams(location.search).has('demo')?'<small>개인 연습 · 이 기기에만 기록해요. 별명을 사용하세요.</small>':''}<label for="player">번호 또는 모둠 이름</label>
  ${settings.sheetsEnabled && settings.sheetsUrl ? '<small>학급 시트에 저장되고 순위에 표시돼요. 실명은 쓰지 마세요.</small>' : ''}
  <input id="player" placeholder="예) 12번 또는 바다 모둠" maxlength="16">
  ${settings.fixedGrade?`<p>선생님이 ${grade}학년으로 설정했어요.</p>`:`<label>학년</label><div class="grades">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}" aria-pressed="${n===grade}">${n}학년</button>`).join('')}</div>`}
