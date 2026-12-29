@@ -8,6 +8,8 @@ const KEYS = {
   LAST_USER: 'etg_last_user_v1'
 };
 
+const practice = new URLSearchParams(location.search).has('demo');
+if(practice) for(const key of Object.keys(KEYS))KEYS[key]='practice_'+KEYS[key];
 function readJSON(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -34,7 +36,7 @@ export const storage = {
       delete saved.sheetsUrl;
       delete saved.sheetsEnabled;
     }
-    return { ...DEFAULT_SETTINGS, ...saved };
+    return { ...DEFAULT_SETTINGS, ...saved, ...(practice ? {sheetsEnabled:false,sheetsUrl:''} : {}) };
   },
   saveSettings: (settings) => writeJSON(KEYS.SETTINGS, settings),
 
